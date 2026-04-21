@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Video Landing</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: system-ui, Arial, sans-serif;
+  background:#0b0f1a;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* PRELOADER */
+.preloader{
+  position:fixed;
+  inset:0;
+  background:#0b0f1a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  transition:opacity .5s ease;
+}
+
+.preloader.hide{
+  opacity:0;
+  pointer-events:none;
+}
+
+.loader{
+  display:flex;
+  gap:10px;
+}
+
+.loader span{
+  width:10px;
+  height:10px;
+  background:#4f46e5;
+  border-radius:50%;
+  animation:bounce .6s infinite alternate;
+}
+
+.loader span:nth-child(2){animation-delay:.2s}
+.loader span:nth-child(3){animation-delay:.4s}
+
+@keyframes bounce{
+  to{transform:translateY(-12px);}
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.hero video{
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.6);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  opacity:.8;
+  font-size:18px;
+}
+
+/* BUTTON */
+.btn{
+  margin-top:25px;
+  padding:14px 28px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,#4f46e5,#22c55e);
+  color:#fff;
+  cursor:pointer;
+  font-size:16px;
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 10px 30px rgba(79,70,229,.4);
+}
+
+/* SECTION */
+.section{
+  padding:80px 10%;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  background:#0f172a;
+}
+
+/* CARD */
+.card{
+  background:#111827;
+  padding:25px;
+  border-radius:15px;
+  transition:.3s;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  border-color:#4f46e5;
+}
+
+/* IMAGE BOX */
+.img-box{
+  position:relative;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.img-box img{
+  width:100%;
+  transition:.5s;
+}
+
+.img-box span{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  transition:.3s;
+  font-weight:bold;
+}
+
+.img-box:hover img{
+  transform:scale(1.2);
+  filter:brightness(.4);
+}
+
+.img-box:hover span{
+  opacity:1;
+}
+
+/* PARALLAX */
+.parallax{
+  height:300px;
+  background:url('https://picsum.photos/1600/800') center/cover fixed;
+  filter:brightness(.7);
+}
+
+/* ANIMATION */
+.fade-up{
+  opacity:0;
+  transform:translateY(30px);
+  animation:fadeUp .8s forwards;
+}
+
+@keyframes fadeUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{
+    font-size:32px;
+  }
+}
+</style>
+
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader">
+  <div class="loader">
+    <span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+
+  <video autoplay muted loop playsinline>
+    <source src="https://www.w3schools.com/howto/rain.mp4">
+  </video>
+
+  <div class="hero-content fade-up">
+    <h1>🚀 Pro Video Landing</h1>
+    <p>Современный сайт с чистым дизайном и анимациями</p>
+
+    <button class="btn" onclick="scrollToContent()">
+      Начать
+    </button>
+  </div>
+
+</section>
+
+<!-- CARDS -->
+<section class="section" id="content">
+
+  <div class="card fade-up">⚡ Быстрый дизайн</div>
+  <div class="card fade-up">🎯 Анимации</div>
+  <div class="card fade-up">📱 Адаптив</div>
+
+</section>
+
+<!-- IMAGE -->
+<section class="section">
+
+  <div class="img-box">
+    <img src="https://picsum.photos/400/300">
+    <span>Hover эффект</span>
+  </div>
+
+</section>
+
+<!-- PARALLAX -->
+<div class="parallax"></div>
+
+<script>
+
+// preload
+window.addEventListener('load', () => {
+  document.querySelector('.preloader').classList.add('hide');
+});
+
+// scroll
+function scrollToContent(){
+  document.getElementById('content')
+    .scrollIntoView({behavior:'smooth'});
+}
+
+</script>
+
+</body>
+</html>
